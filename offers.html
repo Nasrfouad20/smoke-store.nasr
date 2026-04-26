@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Exclusive offers and deals on cigarettes, tobacco, vape, and shisha at SmokeStore."/>
+<title>Offers – SmokeStore</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- Age Gate -->
+<div class="age-gate" id="ageGate">
+  <div class="age-gate-card">
+    <div style="font-size:3rem;margin-bottom:1rem">🚬</div>
+    <h2>Age Verification</h2>
+    <p>You must be <strong>18 years or older</strong> to enter this site.</p>
+    <div class="age-gate-btns">
+      <button class="btn btn-primary" onclick="ageVerify(true)">I am 18+</button>
+      <button class="btn btn-outline" onclick="ageVerify(false)">I am under 18</button>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚬</div>SmokeStore
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="offers.html">Offers</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartToggleBtn">🛒 <span class="cart-count" id="cartCount" style="display:none">0</span></button>
+      <a href="login.html" class="btn btn-primary btn-sm" id="loginBtn">Login</a>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" style="display:none">Logout</button>
+    </div>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>🛒 Your Cart</h3><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="empty-cart"><div class="empty-cart-icon">🛒</div><p>Your cart is empty</p></div></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span class="cart-total-price" id="cartTotal">$0.00</span></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="showToast('Checkout coming soon!','')">Checkout →</button>
+  </div>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Hot Offers & Deals</h1>
+    <p>Exclusive discounts on our most popular products — limited time only!</p>
+  </div>
+</section>
+
+<!-- Seasonal Offers -->
+<section class="offers-section" style="padding-top:4rem">
+  <div class="container">
+    <h2 class="section-title">🌸 Seasonal Offers</h2>
+    <p class="section-subtitle">Spring sale — save big on selected items</p>
+    <div class="offers-grid">
+
+      <div class="offer-card">
+        <div class="offer-label">-25%</div>
+        <div class="offer-header">🚬 <span style="font-size:1.5rem;font-weight:700">Cigarette Bundle</span></div>
+        <div class="offer-body">
+          <div class="offer-title">Spring Cigarette Pack Deal</div>
+          <div class="offer-desc">Buy any 3 packs of cigarettes and get 25% off your entire order. Mix and match from all brands.</div>
+          <div class="offer-discount">25% OFF</div>
+          <div class="offer-validity">Valid until April 30, 2026</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:1rem" onclick="window.location.href='products.html'">Shop Now</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-label">-30%</div>
+        <div class="offer-header">🌿 <span style="font-size:1.5rem;font-weight:700">Tobacco Week</span></div>
+        <div class="offer-body">
+          <div class="offer-title">Rolling Tobacco Spring Sale</div>
+          <div class="offer-desc">30% discount on all rolling tobacco products. Stock up and save more this spring season.</div>
+          <div class="offer-discount">30% OFF</div>
+          <div class="offer-validity">Valid until May 15, 2026</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:1rem" onclick="window.location.href='products.html'">Shop Now</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-label">-20%</div>
+        <div class="offer-header">💨 <span style="font-size:1.5rem;font-weight:700">Vape Spring</span></div>
+        <div class="offer-body">
+          <div class="offer-title">Vape Device Season Sale</div>
+          <div class="offer-desc">Upgrade your vape experience this spring. 20% off all starter kits and devices.</div>
+          <div class="offer-discount">20% OFF</div>
+          <div class="offer-validity">Valid until April 20, 2026</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:1rem" onclick="window.location.href='products.html'">Shop Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Annual Offers -->
+<section class="offers-section" style="padding-top:3rem">
+  <div class="container">
+    <h2 class="section-title">📅 Annual Offers</h2>
+    <p class="section-subtitle">Year-round savings for loyal customers</p>
+    <div class="offers-grid">
+
+      <div class="offer-card">
+        <div class="offer-label">Loyalty</div>
+        <div class="offer-header">🥇 <span style="font-size:1.5rem;font-weight:700">VIP Members</span></div>
+        <div class="offer-body">
+          <div class="offer-title">Annual VIP Membership Deal</div>
+          <div class="offer-desc">Join our VIP program and save 15% on every purchase throughout the year. No minimum spend required.</div>
+          <div class="offer-discount">15% ALWAYS</div>
+          <div class="offer-validity">Year-round benefit</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:1rem" onclick="window.location.href='login.html'">Join VIP</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-label">-40%</div>
+        <div class="offer-header">🪔 <span style="font-size:1.5rem;font-weight:700">Shisha Bulk</span></div>
+        <div class="offer-body">
+          <div class="offer-title">Bulk Shisha Annual Deal</div>
+          <div class="offer-desc">Order 5 or more shisha products and receive 40% off. Perfect for events and regular users.</div>
+          <div class="offer-discount">40% OFF</div>
+          <div class="offer-validity">Orders over 5 items</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:1rem" onclick="window.location.href='products.html'">Shop Now</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-label">Free Ship</div>
+        <div class="offer-header">🚚 <span style="font-size:1.5rem;font-weight:700">Free Delivery</span></div>
+        <div class="offer-body">
+          <div class="offer-title">Free Shipping All Year</div>
+          <div class="offer-desc">All orders over $50 qualify for free standard delivery, all year long. No coupon needed — applied automatically.</div>
+          <div class="offer-discount">$0 Shipping</div>
+          <div class="offer-validity">Orders over $50</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:1rem" onclick="window.location.href='products.html'">Shop Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Special Occasion Offers -->
+<section class="offers-section" style="padding-top:3rem;padding-bottom:5rem">
+  <div class="container">
+    <h2 class="section-title">🎉 Special Occasion Offers</h2>
+    <p class="section-subtitle">Celebrate with exclusive limited-time deals</p>
+    <div class="offers-grid">
+
+      <div class="offer-card">
+        <div class="offer-label">Birthday</div>
+        <div class="offer-header">🎂 <span style="font-size:1.5rem;font-weight:700">Birthday Deal</span></div>
+        <div class="offer-body">
+          <div class="offer-title">Birthday Month Discount</div>
+          <div class="offer-desc">Celebrate your birthday with a special 20% discount valid throughout your entire birthday month.</div>
+          <div class="offer-discount">20% OFF</div>
+          <div class="offer-validity">Your birthday month</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:1rem" onclick="window.location.href='login.html'">Claim Offer</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-label">-35%</div>
+        <div class="offer-header">🎆 <span style="font-size:1.5rem;font-weight:700">New Year Sale</span></div>
+        <div class="offer-body">
+          <div class="offer-title">New Year Mega Sale</div>
+          <div class="offer-desc">Ring in the new year with massive savings. 35% off site-wide for 48 hours only — don't miss it!</div>
+          <div class="offer-discount">35% OFF</div>
+          <div class="offer-validity">Jan 1–2, 2027</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:1rem" onclick="window.location.href='products.html'">Shop Now</button>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-label">Ramadan</div>
+        <div class="offer-header">🌙 <span style="font-size:1.5rem;font-weight:700">Ramadan Offer</span></div>
+        <div class="offer-body">
+          <div class="offer-title">Ramadan Special on Shisha</div>
+          <div class="offer-desc">Exclusive Ramadan deals on all shisha products and accessories. Celebrate the season in style.</div>
+          <div class="offer-discount">Up to 30% OFF</div>
+          <div class="offer-validity">During Ramadan season</div>
+          <button class="btn btn-primary btn-sm" style="margin-top:1rem" onclick="window.location.href='products.html'">Shop Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><div class="nav-logo-icon">🚬</div>SmokeStore</div>
+        <p>Your trusted source for premium tobacco and vape products.</p>
+        <div class="social-icons">
+          <div class="social-icon">📘</div><div class="social-icon">📸</div>
+          <div class="social-icon">🐦</div><div class="social-icon">🎥</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a><a href="products.html">Products</a>
+          <a href="offers.html">Offers</a><a href="about.html">About Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Categories</div>
+        <div class="footer-links">
+          <a href="products.html">Cigarettes</a><a href="products.html">Tobacco</a>
+          <a href="products.html">Vape</a><a href="products.html">Shisha</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <div class="footer-links" style="gap:0.75rem">
+          <span style="color:var(--text-muted);font-size:0.85rem">📞 +1 (555) 012-3456</span>
+          <span style="color:var(--text-muted);font-size:0.85rem">✉️ hello@smokestore.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SmokeStore. All rights reserved.</p>
+      <p style="color:var(--text-muted);font-size:0.78rem">⚠️ 18+ only.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

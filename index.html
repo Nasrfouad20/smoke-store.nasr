@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="SmokeStore – Premium cigarettes, tobacco, vape devices and shisha products. Shop the finest selection online."/>
+<title>SmokeStore – Premium Tobacco & Vape Shop</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- Age Gate -->
+<div class="age-gate" id="ageGate">
+  <div class="age-gate-card">
+    <div style="font-size:3rem;margin-bottom:1rem">🚬</div>
+    <h2>Age Verification</h2>
+    <p>This website contains tobacco and nicotine products. You must be <strong>18 years or older</strong> to enter. Please confirm your age to continue.</p>
+    <div class="age-gate-btns">
+      <button class="btn btn-primary" onclick="ageVerify(true)">I am 18+</button>
+      <button class="btn btn-outline" onclick="ageVerify(false)">I am under 18</button>
+    </div>
+    <p class="age-warning">⚠️ Tobacco products harm your health. 18+ only.</p>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚬</div>
+      SmokeStore
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="offers.html">Offers</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartToggleBtn">
+        🛒 <span class="cart-count" id="cartCount" style="display:none">0</span>
+      </button>
+      <a href="login.html" class="btn btn-primary btn-sm" id="loginBtn">Login</a>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" style="display:none">Logout</button>
+      <a href="admin.html" class="btn btn-outline btn-sm" style="border-color:#555;color:#aaa;font-size:0.78rem;padding:0.45rem 0.9rem">Admin</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart"><div class="empty-cart-icon">🛒</div><p>Your cart is empty</p></div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span class="cart-total-price" id="cartTotal">$0.00</span>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="showToast('Checkout coming soon!','')">Checkout →</button>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">✨ Premium Quality Products</div>
+        <h1 class="hero-title">
+          Discover the <span class="highlight">Finest</span> Tobacco & Vape Experience
+        </h1>
+        <p class="hero-desc">Explore our curated collection of premium cigarettes, rolling tobacco, vape devices, and luxury shisha products — all in one place.</p>
+        <div class="hero-actions">
+          <a href="products.html" class="btn btn-primary">Shop Now →</a>
+          <a href="offers.html" class="btn btn-outline">View Offers</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Products</div></div>
+          <div class="stat"><div class="stat-num">15K+</div><div class="stat-label">Customers</div></div>
+          <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Rating</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <div class="hero-card hero-card-side1">
+            <div style="font-size:2rem;margin-bottom:0.5rem">💨</div>
+            <h4>Vape Collection</h4>
+            <p>Latest devices</p>
+            <div class="price">From $8.99</div>
+          </div>
+          <div class="hero-card hero-card-main">
+            <div class="product-emoji">🚬</div>
+            <h4>Marlboro Red</h4>
+            <p>Premium Cigarettes</p>
+            <div class="price">$12.99</div>
+          </div>
+          <div class="hero-card hero-card-side2">
+            <div style="font-size:2rem;margin-bottom:0.5rem">🪔</div>
+            <h4>Shisha Flavors</h4>
+            <p>100+ flavors</p>
+            <div class="price">From $19.99</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories-section">
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <p class="section-subtitle">Find exactly what you're looking for</p>
+    <div class="categories-grid">
+      <a href="products.html?cat=cigarettes" class="category-card">
+        <span class="category-icon">🚬</span>
+        <h3>Cigarettes</h3>
+        <p>4 products</p>
+      </a>
+      <a href="products.html?cat=tobacco" class="category-card">
+        <span class="category-icon">🌿</span>
+        <h3>Tobacco</h3>
+        <p>4 products</p>
+      </a>
+      <a href="products.html?cat=vape" class="category-card">
+        <span class="category-icon">💨</span>
+        <h3>Vape</h3>
+        <p>4 products</p>
+      </a>
+      <a href="products.html?cat=shisha" class="category-card">
+        <span class="category-icon">🪔</span>
+        <h3>Shisha</h3>
+        <p>4 products</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Featured Products -->
+<section class="featured-section">
+  <div class="container">
+    <h2 class="section-title">Featured Products</h2>
+    <p class="section-subtitle">Our most popular picks this season</p>
+    <div class="products-grid" id="featuredGrid"></div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="products.html" class="btn btn-outline">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Best Sellers -->
+<section class="products-section">
+  <div class="container">
+    <h2 class="section-title">Best Sellers</h2>
+    <p class="section-subtitle">Loved by thousands of customers</p>
+    <div class="products-grid" id="bestSellersGrid"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-icon">🚬</div>
+          SmokeStore
+        </div>
+        <p>Your trusted source for premium tobacco, vape, and shisha products. Quality guaranteed.</p>
+        <div class="social-icons">
+          <div class="social-icon">📘</div>
+          <div class="social-icon">📸</div>
+          <div class="social-icon">🐦</div>
+          <div class="social-icon">🎥</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="products.html">Products</a>
+          <a href="offers.html">Offers</a>
+          <a href="about.html">About Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Categories</div>
+        <div class="footer-links">
+          <a href="products.html">Cigarettes</a>
+          <a href="products.html">Tobacco</a>
+          <a href="products.html">Vape</a>
+          <a href="products.html">Shisha</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <div class="footer-links" style="gap:0.75rem">
+          <span style="color:var(--text-muted);font-size:0.85rem">📞 +1 (555) 012-3456</span>
+          <span style="color:var(--text-muted);font-size:0.85rem">✉️ hello@smokestore.com</span>
+          <span style="color:var(--text-muted);font-size:0.85rem">📍 123 Tobacco St, NYC</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SmokeStore. All rights reserved.</p>
+      <p style="color:var(--text-muted);font-size:0.78rem">⚠️ Tobacco products are harmful to health. 18+ only.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

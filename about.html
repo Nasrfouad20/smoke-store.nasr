@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Learn about SmokeStore – our story, mission, and vision for premium tobacco and vape retail."/>
+<title>About Us – SmokeStore</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- Age Gate -->
+<div class="age-gate" id="ageGate">
+  <div class="age-gate-card">
+    <div style="font-size:3rem;margin-bottom:1rem">🚬</div>
+    <h2>Age Verification</h2>
+    <p>You must be <strong>18 years or older</strong> to enter this site.</p>
+    <div class="age-gate-btns">
+      <button class="btn btn-primary" onclick="ageVerify(true)">I am 18+</button>
+      <button class="btn btn-outline" onclick="ageVerify(false)">I am under 18</button>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚬</div>SmokeStore
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="offers.html">Offers</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartToggleBtn">🛒 <span class="cart-count" id="cartCount" style="display:none">0</span></button>
+      <a href="login.html" class="btn btn-primary btn-sm" id="loginBtn">Login</a>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" style="display:none">Logout</button>
+    </div>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>🛒 Your Cart</h3><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="empty-cart"><div class="empty-cart-icon">🛒</div><p>Your cart is empty</p></div></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span class="cart-total-price" id="cartTotal">$0.00</span></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="showToast('Checkout coming soon!','')">Checkout →</button>
+  </div>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container">
+    <h1>About SmokeStore</h1>
+    <p>Our story, our mission, and our commitment to quality</p>
+  </div>
+</section>
+
+<!-- Our Story -->
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div style="font-size:5rem;margin-bottom:1rem">🚬</div>
+        <div style="font-size:2rem;margin-bottom:1rem;opacity:0.6">🌿 💨 🪔</div>
+        <p style="color:var(--text-muted);font-size:0.88rem">Est. 2010</p>
+      </div>
+      <div class="about-text">
+        <h2>Our Story</h2>
+        <p>Founded in 2010, SmokeStore began as a small family-run tobacco shop with a simple goal: to offer enthusiasts the finest quality tobacco products at fair prices. What started as a local favourite in New York City has grown into a trusted online destination for thousands of customers across the country.</p>
+        <p>We believe that every product we sell should meet the highest standards of quality, authenticity, and craftsmanship. That's why we work directly with trusted manufacturers and distributors worldwide to bring you the best selection available.</p>
+        <p>From traditional cigarette brands to innovative vape devices and exotic shisha flavors, SmokeStore is your one-stop shop for the complete tobacco experience.</p>
+        <a href="products.html" class="btn btn-primary" style="margin-top:0.5rem">Explore Our Products →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mission, Vision, Values -->
+<div style="background:var(--dark2);padding:1rem 0;">
+  <div class="container">
+    <div class="mvv-grid">
+      <div class="mvv-card">
+        <div class="mvv-icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>To provide adults with the finest tobacco and nicotine products available, paired with exceptional customer service and responsible retailing practices.</p>
+      </div>
+      <div class="mvv-card">
+        <div class="mvv-icon">👁️</div>
+        <h3>Our Vision</h3>
+        <p>To be the most trusted and innovative online tobacco retailer, setting the gold standard for product quality, customer experience, and responsible commerce.</p>
+      </div>
+      <div class="mvv-card">
+        <div class="mvv-icon">⭐</div>
+        <h3>Our Values</h3>
+        <p>Quality, integrity, responsibility, and customer satisfaction drive everything we do. We are committed to transparent and honest business practices.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Products Info -->
+<section style="padding:4rem 0 5rem;">
+  <div class="container">
+    <h2 class="section-title">What We Offer</h2>
+    <p class="section-subtitle">A comprehensive range of premium products for every preference</p>
+    <div class="categories-grid" style="margin-top:2rem">
+      <div class="category-card">
+        <span class="category-icon">🚬</span>
+        <h3>Cigarettes</h3>
+        <p>International and local brands, including Marlboro, Camel, Winston, and more — always fresh and authentic.</p>
+      </div>
+      <div class="category-card">
+        <span class="category-icon">🌿</span>
+        <h3>Rolling Tobacco</h3>
+        <p>Fine-cut and long-cut rolling tobaccos from around the world, including organic and additive-free options.</p>
+      </div>
+      <div class="category-card">
+        <span class="category-icon">💨</span>
+        <h3>Vape Devices</h3>
+        <p>The latest vape pens, pod systems, and e-liquids from industry-leading brands — starter kits to advanced mods.</p>
+      </div>
+      <div class="category-card">
+        <span class="category-icon">🪔</span>
+        <h3>Shisha & Hookah</h3>
+        <p>Premium shisha tobacco in 100+ flavors, plus hookahs, hoses, bowls, and all the accessories you need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Band -->
+<section style="background:var(--dark3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;">
+      <div><div class="stat-num" style="font-size:2.5rem;font-family:'Playfair Display',serif;color:var(--primary);font-weight:800">15K+</div><div style="color:var(--text-muted);font-size:0.88rem;margin-top:0.25rem">Happy Customers</div></div>
+      <div><div class="stat-num" style="font-size:2.5rem;font-family:'Playfair Display',serif;color:var(--primary);font-weight:800">500+</div><div style="color:var(--text-muted);font-size:0.88rem;margin-top:0.25rem">Products Listed</div></div>
+      <div><div class="stat-num" style="font-size:2.5rem;font-family:'Playfair Display',serif;color:var(--primary);font-weight:800">15</div><div style="color:var(--text-muted);font-size:0.88rem;margin-top:0.25rem">Years in Business</div></div>
+      <div><div class="stat-num" style="font-size:2.5rem;font-family:'Playfair Display',serif;color:var(--primary);font-weight:800">4.9★</div><div style="color:var(--text-muted);font-size:0.88rem;margin-top:0.25rem">Average Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><div class="nav-logo-icon">🚬</div>SmokeStore</div>
+        <p>Your trusted source for premium tobacco and vape products.</p>
+        <div class="social-icons">
+          <div class="social-icon">📘</div><div class="social-icon">📸</div>
+          <div class="social-icon">🐦</div><div class="social-icon">🎥</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a><a href="products.html">Products</a>
+          <a href="offers.html">Offers</a><a href="about.html">About Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Categories</div>
+        <div class="footer-links">
+          <a href="products.html">Cigarettes</a><a href="products.html">Tobacco</a>
+          <a href="products.html">Vape</a><a href="products.html">Shisha</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <div class="footer-links" style="gap:0.75rem">
+          <span style="color:var(--text-muted);font-size:0.85rem">📞 +1 (555) 012-3456</span>
+          <span style="color:var(--text-muted);font-size:0.85rem">✉️ hello@smokestore.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SmokeStore. All rights reserved.</p>
+      <p style="color:var(--text-muted);font-size:0.78rem">⚠️ 18+ only.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

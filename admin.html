@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="SmokeStore Admin Dashboard – manage products, orders, and store analytics."/>
+<title>Admin Dashboard – SmokeStore</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-logo">🚬 Admin Panel</div>
+    <nav>
+      <div class="admin-nav-item active" data-target="adminDashboard">
+        📊 Dashboard
+      </div>
+      <div class="admin-nav-item" data-target="adminProducts">
+        📦 Manage Products
+      </div>
+      <div class="admin-nav-item" data-target="adminAddProduct">
+        ➕ Add Product
+      </div>
+      <div class="admin-nav-item" data-target="adminOrders">
+        🛒 View Orders
+      </div>
+      <div class="admin-nav-item" data-target="adminCustomers">
+        👥 Customers
+      </div>
+      <div class="admin-nav-item" style="margin-top:auto;color:#ef4444;border-left-color:transparent" onclick="window.location.href='index.html'">
+        ← Back to Store
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="admin-main">
+
+    <div class="admin-header">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Welcome back, Admin · March 14, 2026</p>
+        </div>
+        <div style="display:flex;gap:0.75rem">
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('adminSidebar').classList.toggle('open')">☰ Menu</button>
+          <a href="index.html" class="btn btn-primary btn-sm">View Store</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Dashboard Section ── -->
+    <div id="adminDashboard" class="admin-section">
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card-icon">💰</div>
+          <div class="stat-card-num">$12,450</div>
+          <div class="stat-card-label">Total Revenue</div>
+          <div class="stat-card-change">▲ +8.2% this month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">🛒</div>
+          <div class="stat-card-num">384</div>
+          <div class="stat-card-label">Total Orders</div>
+          <div class="stat-card-change">▲ +12.5% this month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">📦</div>
+          <div class="stat-card-num" id="adminProductCount">16</div>
+          <div class="stat-card-label">Products Listed</div>
+          <div class="stat-card-change">▲ +4 this month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">👥</div>
+          <div class="stat-card-num">1,284</div>
+          <div class="stat-card-label">Total Customers</div>
+          <div class="stat-card-change">▲ +95 this month</div>
+        </div>
+      </div>
+
+      <!-- Recent Orders Quick View -->
+      <div class="admin-panel">
+        <h3>🕐 Recent Orders</h3>
+        <div style="overflow-x:auto">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Products</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>#SS-2026</td><td>Ahmed K.</td><td>Golden Virginia × 1</td><td>$18.99</td><td>Mar 14</td><td><span class="order-status status-pending">Pending</span></td></tr>
+              <tr><td>#SS-2025</td><td>Sarah M.</td><td>Smok Nord 4 + Elf Bar</td><td>$58.98</td><td>Mar 13</td><td><span class="order-status status-processing">Processing</span></td></tr>
+              <tr><td>#SS-2024</td><td>John D.</td><td>Marlboro Red × 2</td><td>$25.98</td><td>Mar 10</td><td><span class="order-status status-delivered">Delivered</span></td></tr>
+              <tr><td>#SS-2023</td><td>Lisa P.</td><td>Al Fakher Mint</td><td>$24.99</td><td>Mar 5</td><td><span class="order-status status-delivered">Delivered</span></td></tr>
+              <tr><td>#SS-2022</td><td>Mark T.</td><td>Starbuzz Blue Mist</td><td>$32.99</td><td>Mar 2</td><td><span class="order-status status-delivered">Delivered</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Best Selling Quick -->
+      <div class="admin-panel">
+        <h3>🏆 Best Selling Products</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem">
+          <div style="background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;align-items:center;gap:0.75rem">
+            <span style="font-size:1.75rem">🚬</span>
+            <div><div style="font-weight:600;font-size:0.88rem">Lucky Strike</div><div style="font-size:0.78rem;color:var(--primary)">312 sold</div></div>
+          </div>
+          <div style="background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;align-items:center;gap:0.75rem">
+            <span style="font-size:1.75rem">💨</span>
+            <div><div style="font-weight:600;font-size:0.88rem">Elf Bar 600</div><div style="font-size:0.78rem;color:var(--primary)">892 sold</div></div>
+          </div>
+          <div style="background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;align-items:center;gap:0.75rem">
+            <span style="font-size:1.75rem">🪔</span>
+            <div><div style="font-weight:600;font-size:0.88rem">Al Fakher Mint</div><div style="font-size:0.78rem;color:var(--primary)">645 sold</div></div>
+          </div>
+          <div style="background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;align-items:center;gap:0.75rem">
+            <span style="font-size:1.75rem">🌿</span>
+            <div><div style="font-weight:600;font-size:0.88rem">American Spirit</div><div style="font-size:0.78rem;color:var(--primary)">421 sold</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Manage Products Section ── -->
+    <div id="adminProducts" class="admin-section" style="display:none">
+      <div class="admin-panel">
+        <h3>📦 All Products (<span id="adminProductCountTable">16</span>)</h3>
+        <div style="overflow-x:auto">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Rating</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Add Product Section ── -->
+    <div id="adminAddProduct" class="admin-section" style="display:none">
+      <div class="admin-panel">
+        <h3>➕ Add New Product</h3>
+        <form id="addProductForm">
+          <div class="add-form-grid">
+            <div class="form-group">
+              <label class="form-label">Product Name</label>
+              <input class="form-input" type="text" name="prodName" placeholder="e.g. Marlboro Gold" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select class="form-input" name="prodCategory" style="cursor:pointer">
+                <option value="cigarettes">🚬 Cigarettes</option>
+                <option value="tobacco">🌿 Tobacco</option>
+                <option value="vape">💨 Vape</option>
+                <option value="shisha">🪔 Shisha</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Price ($)</label>
+              <input class="form-input" type="number" name="prodPrice" placeholder="e.g. 14.99" min="0" step="0.01" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Badge / Tag</label>
+              <select class="form-input" name="prodBadge" style="cursor:pointer">
+                <option value="">None</option>
+                <option value="New">New</option>
+                <option value="Sale">Sale</option>
+                <option value="Popular">Popular</option>
+                <option value="Best Seller">Best Seller</option>
+                <option value="Premium">Premium</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-textarea" name="prodDesc" rows="3" placeholder="Short product description..."></textarea>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+            <button type="submit" class="btn btn-primary">➕ Add Product</button>
+            <button type="reset" class="btn btn-outline">Reset Form</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── Orders Section ── -->
+    <div id="adminOrders" class="admin-section" style="display:none">
+      <div class="admin-panel">
+        <h3>🛒 All Orders</h3>
+        <div style="overflow-x:auto">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Products</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>#SS-2026</td><td>Ahmed K.</td><td>Golden Virginia × 1</td><td>$18.99</td><td>Mar 14</td><td><span class="order-status status-pending">Pending</span></td><td><div class="action-btns"><button class="btn-edit" onclick="showToast('Status updated','success')">Ship</button><button class="btn-del" onclick="showToast('Order cancelled','error')">Cancel</button></div></td></tr>
+              <tr><td>#SS-2025</td><td>Sarah M.</td><td>Smok Nord 4 + Elf Bar</td><td>$58.98</td><td>Mar 13</td><td><span class="order-status status-processing">Processing</span></td><td><div class="action-btns"><button class="btn-edit" onclick="showToast('Status updated','success')">Ship</button><button class="btn-del" onclick="showToast('Order cancelled','error')">Cancel</button></div></td></tr>
+              <tr><td>#SS-2024</td><td>John D.</td><td>Marlboro Red × 2</td><td>$25.98</td><td>Mar 10</td><td><span class="order-status status-delivered">Delivered</span></td><td><div class="action-btns"><button class="btn-edit" onclick="showToast('Viewed','')">View</button></div></td></tr>
+              <tr><td>#SS-2023</td><td>Lisa P.</td><td>Al Fakher Mint</td><td>$24.99</td><td>Mar 5</td><td><span class="order-status status-delivered">Delivered</span></td><td><div class="action-btns"><button class="btn-edit" onclick="showToast('Viewed','')">View</button></div></td></tr>
+              <tr><td>#SS-2022</td><td>Mark T.</td><td>Starbuzz Blue Mist</td><td>$32.99</td><td>Mar 2</td><td><span class="order-status status-delivered">Delivered</span></td><td><div class="action-btns"><button class="btn-edit" onclick="showToast('Viewed','')">View</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Customers Section ── -->
+    <div id="adminCustomers" class="admin-section" style="display:none">
+      <div class="admin-panel">
+        <h3>👥 Registered Customers</h3>
+        <div style="overflow-x:auto">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Joined</th><th>Orders</th><th>Total Spent</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>John Doe</td><td>john@example.com</td><td>Jan 2026</td><td>5</td><td>$128.45</td><td><div class="action-btns"><button class="btn-edit" onclick="showToast('Viewing user','')">View</button><button class="btn-del" onclick="showToast('User removed','error')">Remove</button></div></td></tr>
+              <tr><td>Sarah Miller</td><td>sarah@example.com</td><td>Feb 2026</td><td>2</td><td>$58.98</td><td><div class="action-btns"><button class="btn-edit" onclick="showToast('Viewing user','')">View</button><button class="btn-del" onclick="showToast('User removed','error')">Remove</button></div></td></tr>
+              <tr><td>Ahmed K.</td><td>ahmed@example.com</td><td>Mar 2026</td><td>1</td><td>$18.99</td><td><div class="action-btns"><button class="btn-edit" onclick="showToast('Viewing user','')">View</button><button class="btn-del" onclick="showToast('User removed','error')">Remove</button></div></td></tr>
+              <tr><td>Lisa Parker</td><td>lisa@example.com</td><td>Feb 2026</td><td>3</td><td>$82.97</td><td><div class="action-btns"><button class="btn-edit" onclick="showToast('Viewing user','')">View</button><button class="btn-del" onclick="showToast('User removed','error')">Remove</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

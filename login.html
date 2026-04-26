@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Login or create an account at SmokeStore to manage orders and access exclusive deals."/>
+<title>Login – SmokeStore</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- Minimal Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚬</div>SmokeStore
+    </a>
+    <div style="display:flex;gap:0.75rem;align-items:center">
+      <a href="index.html" style="color:var(--text-muted);font-size:0.9rem;transition:color 0.2s" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">← Back to Store</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Login Page -->
+<div class="auth-page" id="loginSection">
+  <div class="auth-card">
+    <div class="auth-logo">🚬</div>
+    <h1 class="auth-title">Welcome Back</h1>
+    <p class="auth-subtitle">Sign in to your SmokeStore account</p>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="loginEmail">Email Address</label>
+        <input class="form-input" type="email" id="loginEmail" name="email" placeholder="your@email.com" autocomplete="email"/>
+        <div class="error-msg" id="emailErr">Please enter a valid email address.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="loginPassword">Password</label>
+        <div style="position:relative">
+          <input class="form-input" type="password" id="loginPassword" name="password" placeholder="Enter your password" autocomplete="current-password" style="padding-right:3rem"/>
+          <button type="button" id="togglePass" onclick="togglePassword()" style="position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:var(--text-muted)">👁️</button>
+        </div>
+        <div class="error-msg" id="passErr">Password must be at least 6 characters.</div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:1.25rem">
+        <a href="#" style="font-size:0.82rem;color:var(--primary)">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem">
+        Sign In →
+      </button>
+    </form>
+
+    <div class="auth-divider">or</div>
+
+    <!-- Quick Demo Login -->
+    <button class="btn btn-outline" style="width:100%;justify-content:center;margin-bottom:0.75rem" onclick="demoLogin()">
+      🎭 Demo Login (skip validation)
+    </button>
+
+    <div class="auth-link">
+      Don't have an account? <a href="#" onclick="showRegister()">Create one</a>
+    </div>
+    <div class="age-warning" style="margin-top:1rem;text-align:center">
+      ⚠️ Must be 18+ to register. Tobacco products are harmful.
+    </div>
+  </div>
+</div>
+
+<!-- Register Form (hidden by default) -->
+<div class="auth-page" id="registerSection" style="display:none">
+  <div class="auth-card">
+    <div class="auth-logo">🚬</div>
+    <h1 class="auth-title">Create Account</h1>
+    <p class="auth-subtitle">Join SmokeStore for exclusive deals</p>
+
+    <form id="registerForm" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="regFname">First Name</label>
+          <input class="form-input" type="text" id="regFname" name="fname" placeholder="John"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regLname">Last Name</label>
+          <input class="form-input" type="text" id="regLname" name="lname" placeholder="Doe"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="regEmail">Email Address</label>
+        <input class="form-input" type="email" id="regEmail" name="email" placeholder="your@email.com"/>
+        <div class="error-msg" id="emailErr">Please enter a valid email address.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="regPassword">Password</label>
+        <input class="form-input" type="password" id="regPassword" name="password" placeholder="At least 6 characters"/>
+        <div class="error-msg" id="passErr">Password must be at least 6 characters.</div>
+      </div>
+      <div class="form-group" style="display:flex;align-items:center;gap:0.5rem">
+        <input type="checkbox" id="ageCheck" style="accent-color:var(--primary);width:16px;height:16px"/>
+        <label for="ageCheck" style="font-size:0.85rem;color:var(--text-muted)">I confirm I am 18 years or older</label>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem">
+        Create Account →
+      </button>
+    </form>
+
+    <div class="auth-link" style="margin-top:1.25rem">
+      Already have an account? <a href="#" onclick="showLogin()">Sign in</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+  function togglePassword() {
+    const inp = document.getElementById('loginPassword');
+    const btn = document.getElementById('togglePass');
+    if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+    else { inp.type = 'password'; btn.textContent = '👁️'; }
+  }
+  function showRegister() {
+    document.getElementById('loginSection').style.display = 'none';
+    document.getElementById('registerSection').style.display = 'flex';
+  }
+  function showLogin() {
+    document.getElementById('registerSection').style.display = 'none';
+    document.getElementById('loginSection').style.display = 'flex';
+  }
+  function demoLogin() {
+    Auth.login({ name: 'Demo User', email: 'demo@smokestore.com' });
+    showToast('Demo login successful! 🎉', 'success');
+    setTimeout(() => window.location.href = 'profile.html', 1000);
+  }
+</script>
+</body>
+</html>

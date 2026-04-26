@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Your SmokeStore profile – manage your orders, favorites, and account settings."/>
+<title>My Profile – SmokeStore</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚬</div>SmokeStore
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="offers.html">Offers</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartToggleBtn">🛒 <span class="cart-count" id="cartCount" style="display:none">0</span></button>
+      <a href="login.html" class="btn btn-primary btn-sm" id="loginBtn">Login</a>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" style="display:none">Logout</button>
+    </div>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>🛒 Your Cart</h3><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="empty-cart"><div class="empty-cart-icon">🛒</div><p>Your cart is empty</p></div></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span class="cart-total-price" id="cartTotal">$0.00</span></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="showToast('Checkout coming soon!','')">Checkout →</button>
+  </div>
+</div>
+
+<!-- Profile Page -->
+<main class="profile-page">
+  <div class="container">
+    <div class="profile-grid">
+
+      <!-- Sidebar -->
+      <aside class="profile-sidebar">
+        <div class="profile-avatar">👤</div>
+        <div class="profile-name" id="profileName">Loading...</div>
+        <div class="profile-email" id="profileEmail">loading@email.com</div>
+        <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin-bottom:1.25rem" onclick="showToast('Edit profile coming soon!','')">✏️ Edit Profile</button>
+        <nav class="profile-nav">
+          <div class="profile-nav-item active" onclick="switchTab('overview')">📊 Overview</div>
+          <div class="profile-nav-item" onclick="switchTab('orders')">📦 My Orders</div>
+          <div class="profile-nav-item" onclick="switchTab('favorites')">❤️ Favorites</div>
+          <div class="profile-nav-item" onclick="switchTab('settings')">⚙️ Settings</div>
+          <div class="profile-nav-item" style="color:#ef4444;margin-top:1rem" onclick="Auth.logout();window.location.href='index.html'">🚪 Logout</div>
+        </nav>
+      </aside>
+
+      <!-- Content -->
+      <div class="profile-content">
+
+        <!-- Overview Tab -->
+        <div id="tab-overview">
+          <div class="profile-section">
+            <h3>👤 Account Information</h3>
+            <div class="info-grid">
+              <div class="info-item"><label>Full Name</label><span id="profileNameInfo">–</span></div>
+              <div class="info-item"><label>Email</label><span id="profileEmailInfo">–</span></div>
+              <div class="info-item"><label>Member Since</label><span>March 2026</span></div>
+              <div class="info-item"><label>Account Type</label><span>Standard</span></div>
+              <div class="info-item"><label>Phone</label><span>Not set</span></div>
+              <div class="info-item"><label>Location</label><span>Not set</span></div>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="profile-section">
+            <h3>📊 Account Stats</h3>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center">
+              <div style="background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:1.25rem">
+                <div style="font-size:1.8rem;font-weight:800;color:var(--primary);font-family:'Playfair Display',serif">3</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem">Total Orders</div>
+              </div>
+              <div style="background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:1.25rem">
+                <div style="font-size:1.8rem;font-weight:800;color:var(--primary);font-family:'Playfair Display',serif">$87</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem">Total Spent</div>
+              </div>
+              <div style="background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:1.25rem">
+                <div style="font-size:1.8rem;font-weight:800;color:var(--primary);font-family:'Playfair Display',serif">4</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem">Favorites</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="tab-orders" style="display:none">
+          <div class="profile-section">
+            <h3>📦 Recent Orders</h3>
+            <div style="overflow-x:auto">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#SS-2024</td>
+                    <td>Marlboro Red × 2</td>
+                    <td>Mar 10, 2026</td>
+                    <td>$25.98</td>
+                    <td><span class="order-status status-delivered">Delivered</span></td>
+                  </tr>
+                  <tr>
+                    <td>#SS-2023</td>
+                    <td>Al Fakher Mint</td>
+                    <td>Mar 5, 2026</td>
+                    <td>$24.99</td>
+                    <td><span class="order-status status-delivered">Delivered</span></td>
+                  </tr>
+                  <tr>
+                    <td>#SS-2025</td>
+                    <td>Smok Nord 4 + Elf Bar</td>
+                    <td>Mar 13, 2026</td>
+                    <td>$58.98</td>
+                    <td><span class="order-status status-processing">Processing</span></td>
+                  </tr>
+                  <tr>
+                    <td>#SS-2026</td>
+                    <td>Golden Virginia × 1</td>
+                    <td>Mar 14, 2026</td>
+                    <td>$18.99</td>
+                    <td><span class="order-status status-pending">Pending</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Favorites Tab -->
+        <div id="tab-favorites" style="display:none">
+          <div class="profile-section">
+            <h3>❤️ Favorite Products</h3>
+            <div class="fav-grid">
+              <div class="fav-item">🚬<p>Marlboro Red</p></div>
+              <div class="fav-item">🪔<p>Al Fakher Mint</p></div>
+              <div class="fav-item">💨<p>Smok Nord 4</p></div>
+              <div class="fav-item">🌿<p>American Spirit</p></div>
+              <div class="fav-item" style="border-style:dashed;cursor:pointer;opacity:0.5" onclick="window.location.href='products.html'">+<p style="font-size:0.7rem">Add More</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="tab-settings" style="display:none">
+          <div class="profile-section">
+            <h3>⚙️ Account Settings</h3>
+            <div class="form-group">
+              <label class="form-label">Display Name</label>
+              <input class="form-input" type="text" placeholder="Your name" id="settingsName"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input class="form-input" type="tel" placeholder="+1 (555) 000-0000"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">New Password</label>
+              <input class="form-input" type="password" placeholder="Leave blank to keep current"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Shipping Address</label>
+              <textarea class="form-textarea" rows="3" placeholder="Your shipping address..."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="showToast('Settings saved!','success')">💾 Save Changes</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2026 SmokeStore. All rights reserved.</p>
+      <p style="color:var(--text-muted);font-size:0.78rem">⚠️ 18+ only.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+function switchTab(tab) {
+  ['overview','orders','favorites','settings'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = (t === tab) ? 'flex' : 'none';
+    document.getElementById('tab-' + t).style.flexDirection = 'column';
+  });
+  document.querySelectorAll('.profile-nav-item').forEach((el, i) => {
+    el.classList.toggle('active', ['overview','orders','favorites','settings'][i] === tab);
+  });
+  if (tab === 'settings') {
+    const u = Auth.user;
+    if (u) document.getElementById('settingsName').value = u.name || '';
+  }
+}
+
+// Ensure overview is flex on load
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('tab-overview').style.display = 'flex';
+  document.getElementById('tab-overview').style.flexDirection = 'column';
+});
+</script>
+</body>
+</html>

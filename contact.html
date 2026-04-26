@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Contact SmokeStore – get in touch with our team for support, inquiries, or wholesale."/>
+<title>Contact Us – SmokeStore</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- Age Gate -->
+<div class="age-gate" id="ageGate">
+  <div class="age-gate-card">
+    <div style="font-size:3rem;margin-bottom:1rem">🚬</div>
+    <h2>Age Verification</h2>
+    <p>You must be <strong>18 years or older</strong> to enter this site.</p>
+    <div class="age-gate-btns">
+      <button class="btn btn-primary" onclick="ageVerify(true)">I am 18+</button>
+      <button class="btn btn-outline" onclick="ageVerify(false)">I am under 18</button>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🚬</div>SmokeStore
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="offers.html">Offers</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartToggleBtn">🛒 <span class="cart-count" id="cartCount" style="display:none">0</span></button>
+      <a href="login.html" class="btn btn-primary btn-sm" id="loginBtn">Login</a>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" style="display:none">Logout</button>
+    </div>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>🛒 Your Cart</h3><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="empty-cart"><div class="empty-cart-icon">🛒</div><p>Your cart is empty</p></div></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span class="cart-total-price" id="cartTotal">$0.00</span></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="showToast('Checkout coming soon!','')">Checkout →</button>
+  </div>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you — reach out with any questions or inquiries</p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <p>Our friendly support team is available Monday to Saturday, 9am–7pm EST. We typically respond to all inquiries within 24 hours.</p>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <strong>Phone</strong>
+            <span>+1 (555) 012-3456</span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <span>hello@smokestore.com</span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Address</strong>
+            <span>123 Tobacco Street, New York, NY 10001</span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div class="contact-item-text">
+            <strong>Business Hours</strong>
+            <span>Mon–Sat: 9:00 AM – 7:00 PM EST</span>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem">
+          <div style="font-size:0.85rem;font-weight:600;color:var(--primary);margin-bottom:0.75rem">Follow Us</div>
+          <div class="social-icons">
+            <div class="social-icon" title="Facebook">📘</div>
+            <div class="social-icon" title="Instagram">📸</div>
+            <div class="social-icon" title="Twitter/X">🐦</div>
+            <div class="social-icon" title="YouTube">🎥</div>
+            <div class="social-icon" title="WhatsApp">💬</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-card">
+        <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:1.5rem;color:var(--primary)">Send us a Message</h3>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="contactName">Full Name</label>
+              <input class="form-input" type="text" id="contactName" name="name" placeholder="John Doe" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactEmail">Email Address</label>
+              <input class="form-input" type="email" id="contactEmail" name="email" placeholder="john@example.com" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactSubject">Subject</label>
+            <input class="form-input" type="text" id="contactSubject" name="subject" placeholder="How can we help you?"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contactMessage">Message</label>
+            <textarea class="form-textarea" id="contactMessage" name="message" rows="5" placeholder="Write your message here..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+            📨 Send Message
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom:1.5rem">Find Our Store</h2>
+    <div class="map-wrapper">
+      <div style="font-size:3.5rem">📍</div>
+      <p style="font-size:1rem;font-weight:600">123 Tobacco Street, New York, NY</p>
+      <p style="font-size:0.85rem;color:var(--text-muted)">Interactive map would be embedded here</p>
+      <a href="https://maps.google.com" target="_blank" class="btn btn-primary btn-sm" style="margin-top:0.5rem">Open in Google Maps →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><div class="nav-logo-icon">🚬</div>SmokeStore</div>
+        <p>Your trusted source for premium tobacco and vape products.</p>
+        <div class="social-icons">
+          <div class="social-icon">📘</div><div class="social-icon">📸</div>
+          <div class="social-icon">🐦</div><div class="social-icon">🎥</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a><a href="products.html">Products</a>
+          <a href="offers.html">Offers</a><a href="about.html">About Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Categories</div>
+        <div class="footer-links">
+          <a href="products.html">Cigarettes</a><a href="products.html">Tobacco</a>
+          <a href="products.html">Vape</a><a href="products.html">Shisha</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <div class="footer-links" style="gap:0.75rem">
+          <span style="color:var(--text-muted);font-size:0.85rem">📞 +1 (555) 012-3456</span>
+          <span style="color:var(--text-muted);font-size:0.85rem">✉️ hello@smokestore.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SmokeStore. All rights reserved.</p>
+      <p style="color:var(--text-muted);font-size:0.78rem">⚠️ 18+ only.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
